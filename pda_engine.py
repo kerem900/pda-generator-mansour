@@ -76,10 +76,6 @@ class PdaInput:
     # towage/escort surcharge on vessels >250GT, which isn't part of the
     # standard PDA.
     additional_items: list = field(default_factory=list)
-    # When True, the ATTENDANCE FEES line charges the full official agency
-    # fee itself instead of the usual official_fee/1.4 (rounded to the
-    # nearest 10 EUR) "yansitilan" amount.
-    full_official_fee: bool = False
 
 
 def load_tariff(path=DEFAULT_TARIFF_PATH):
@@ -108,7 +104,7 @@ class PdaCalculator:
                 return Decimal(str(bracket["one_strait_fee_eur"]))
         raise ValueError(f"NRT {nrt} icin transit acentelik ucret tarifesi bulunamadi.")
 
-    def attendance_fees_eur(self, nrt, option, full_official_fee=False):
+    def attendance_fees_eur(self, nrt, option):
         # Official (government) agency fee = per-strait tariff x number of
         # PILOTAGE PASSAGES (each Northbound/Southbound crossing of a strait
         # is billed separately, EUR 640 per passage at this NRT bracket) --
@@ -119,25 +115,9 @@ class PdaCalculator:
         passage_count = max(1, len(option.get("passages", [])))
         one_strait = self.transit_agency_one_strait_fee_eur(nrt)
         official_fee = one_strait * Decimal(passage_count)
-
-        if full_official_fee:
-            # Charge the full official fee itself, not the usual
-            # "yansitilan" (reflected) portion -- an opt-in override.
-            charged_fee = official_fee
-        else:
-            charged_fee = official_fee / Decimal("1.4")
-            round_to = self.rates.get("attendance_fee_round_to_nearest_eur")
-            if round_to:
-                # Round to the nearest step, but with the up/down split at
-                # remainder 3 instead of the usual half-step midpoint: a
-                # remainder of 0-2 stays at the lower step, 3-9 rounds up
-                # to the next step (e.g. 453 -> 460, but 451/452 -> 450).
-                step = Decimal(str(round_to))
-                quotient, remainder = divmod(charged_fee, step)
-                if remainder >= Decimal("3"):
-                    quotient += 1
-                charged_fee = quotient * step
-        return money(official_fee), money(charged_fee)
+        # This company charges the official fee as-is -- no "yansitilan"
+        # (reflected, official/1.4) discount like the other tariff.
+        return money(official_fee), money(official_fee)
 
     def pilotage_usd(self, grt, tanker, overtime):
         units = max(0, math.floor(grt / 1000))
@@ -236,14 +216,9 @@ class PdaCalculator:
 
         if pda_input.attendance_fee_eur_override is not None:
             official_fee_eur = money(pda_input.attendance_fee_eur_override)
-            if pda_input.full_official_fee:
-                attendance_eur = official_fee_eur
-            else:
-                attendance_eur = money(official_fee_eur / Decimal("1.4"))
+            attendance_eur = official_fee_eur
         else:
-            official_fee_eur, attendance_eur = self.attendance_fees_eur(
-                pda_input.nrt, option, pda_input.full_official_fee
-            )
+            official_fee_eur, attendance_eur = self.attendance_fees_eur(pda_input.nrt, option)
         attendance_usd = attendance_eur * pda_input.eur_usd
         lines.append(("004", "ATTENDANCE FEES", f"> Official Fee EURO {fmt_money(official_fee_eur)}", attendance_usd, attendance_eur))
 
@@ -272,7 +247,6 @@ def input_from_values(values):
         overtime=bool(values.get("overtime")),
         excluded_items=values.get("excluded_items") or [],
         additional_items=values.get("additional_items") or [],
-        full_official_fee=bool(values.get("full_official_fee")),
         attendance_fee_eur_override=(
             parse_decimal(values["attendance_fee_eur"], "Attendance fee EUR")
             if values.get("attendance_fee_eur")

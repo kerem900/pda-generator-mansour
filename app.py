@@ -148,7 +148,6 @@ def generate():
         "attendance_fee_eur": form.get("attendance_fee_eur", "").strip(),
         "tanker": form.get("tanker") == "on",
         "overtime": form.get("overtime") == "on",
-        "full_official_fee": form.get("full_official_fee") == "on",
         "excluded_items": [x for x in form.get("excluded_items", "").split("|") if x],
         "additional_items": [x for x in form.get("additional_items", "").split("|") if x],
     }

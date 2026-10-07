@@ -31,7 +31,6 @@
     "life_saving_transit_per_nrt_usd": 0.67,
     "light_transit_per_nrt_plus_800_usd": 1.407,
     "chamber_fee_usd": 10,
-    "attendance_fee_round_to_nearest_eur": 10,
     "towage_dardanelles_usd": 12000
   },
   "transit_agency_fee_eur_by_nrt": [
