@@ -35,178 +35,508 @@
     "towage_dardanelles_usd": 12000
   },
   "transit_agency_fee_eur_by_nrt": [
-    {"min_nrt": 0, "max_nrt": 1000, "one_strait_fee_eur": 200},
-    {"min_nrt": 1001, "max_nrt": 2000, "one_strait_fee_eur": 290},
-    {"min_nrt": 2001, "max_nrt": 3000, "one_strait_fee_eur": 340},
-    {"min_nrt": 3001, "max_nrt": 4000, "one_strait_fee_eur": 400},
-    {"min_nrt": 4001, "max_nrt": 5000, "one_strait_fee_eur": 460},
-    {"min_nrt": 5001, "max_nrt": 7500, "one_strait_fee_eur": 560},
-    {"min_nrt": 7501, "max_nrt": 10000, "one_strait_fee_eur": 640},
-    {"min_nrt": 10001, "max_nrt": 11000, "one_strait_fee_eur": 670},
-    {"min_nrt": 11001, "max_nrt": 12000, "one_strait_fee_eur": 700},
-    {"min_nrt": 12001, "max_nrt": 13000, "one_strait_fee_eur": 730},
-    {"min_nrt": 13001, "max_nrt": 14000, "one_strait_fee_eur": 760},
-    {"min_nrt": 14001, "max_nrt": 15000, "one_strait_fee_eur": 790},
-    {"min_nrt": 15001, "max_nrt": 16000, "one_strait_fee_eur": 820},
-    {"min_nrt": 16001, "max_nrt": 17000, "one_strait_fee_eur": 850},
-    {"min_nrt": 17001, "max_nrt": 18000, "one_strait_fee_eur": 880},
-    {"min_nrt": 18001, "max_nrt": 19000, "one_strait_fee_eur": 910},
-    {"min_nrt": 19001, "max_nrt": 20000, "one_strait_fee_eur": 940},
-    {"min_nrt": 20001, "max_nrt": 21000, "one_strait_fee_eur": 960},
-    {"min_nrt": 21001, "max_nrt": 22000, "one_strait_fee_eur": 980},
-    {"min_nrt": 22001, "max_nrt": 23000, "one_strait_fee_eur": 1000},
-    {"min_nrt": 23001, "max_nrt": 24000, "one_strait_fee_eur": 1020},
-    {"min_nrt": 24001, "max_nrt": 25000, "one_strait_fee_eur": 1040},
-    {"min_nrt": 25001, "max_nrt": 26000, "one_strait_fee_eur": 1060},
-    {"min_nrt": 26001, "max_nrt": 27000, "one_strait_fee_eur": 1080},
-    {"min_nrt": 27001, "max_nrt": 28000, "one_strait_fee_eur": 1100},
-    {"min_nrt": 28001, "max_nrt": 29000, "one_strait_fee_eur": 1120},
-    {"min_nrt": 29001, "max_nrt": 30000, "one_strait_fee_eur": 1140},
-    {"min_nrt": 30001, "max_nrt": 31000, "one_strait_fee_eur": 1150},
-    {"min_nrt": 31001, "max_nrt": 32000, "one_strait_fee_eur": 1160},
-    {"min_nrt": 32001, "max_nrt": 33000, "one_strait_fee_eur": 1170},
-    {"min_nrt": 33001, "max_nrt": 34000, "one_strait_fee_eur": 1180},
-    {"min_nrt": 34001, "max_nrt": 35000, "one_strait_fee_eur": 1190},
-    {"min_nrt": 35001, "max_nrt": 36000, "one_strait_fee_eur": 1200},
-    {"min_nrt": 36001, "max_nrt": 37000, "one_strait_fee_eur": 1210},
-    {"min_nrt": 37001, "max_nrt": 38000, "one_strait_fee_eur": 1220},
-    {"min_nrt": 38001, "max_nrt": 39000, "one_strait_fee_eur": 1230},
-    {"min_nrt": 39001, "max_nrt": 40000, "one_strait_fee_eur": 1240},
-    {"min_nrt": 40001, "max_nrt": 41000, "one_strait_fee_eur": 1250},
-    {"min_nrt": 41001, "max_nrt": 42000, "one_strait_fee_eur": 1260},
-    {"min_nrt": 42001, "max_nrt": 43000, "one_strait_fee_eur": 1270},
-    {"min_nrt": 43001, "max_nrt": 44000, "one_strait_fee_eur": 1280},
-    {"min_nrt": 44001, "max_nrt": 45000, "one_strait_fee_eur": 1290},
-    {"min_nrt": 45001, "max_nrt": 46000, "one_strait_fee_eur": 1300},
-    {"min_nrt": 46001, "max_nrt": 47000, "one_strait_fee_eur": 1310},
-    {"min_nrt": 47001, "max_nrt": 48000, "one_strait_fee_eur": 1320},
-    {"min_nrt": 48001, "max_nrt": 49000, "one_strait_fee_eur": 1330},
-    {"min_nrt": 49001, "max_nrt": 50000, "one_strait_fee_eur": 1340},
-    {"min_nrt": 50001, "max_nrt": 51000, "one_strait_fee_eur": 1350},
-    {"min_nrt": 51001, "max_nrt": 52000, "one_strait_fee_eur": 1360},
-    {"min_nrt": 52001, "max_nrt": 53000, "one_strait_fee_eur": 1370},
-    {"min_nrt": 53001, "max_nrt": 54000, "one_strait_fee_eur": 1380},
-    {"min_nrt": 54001, "max_nrt": 55000, "one_strait_fee_eur": 1390},
-    {"min_nrt": 55001, "max_nrt": 56000, "one_strait_fee_eur": 1400},
-    {"min_nrt": 56001, "max_nrt": 57000, "one_strait_fee_eur": 1410},
-    {"min_nrt": 57001, "max_nrt": 58000, "one_strait_fee_eur": 1420},
-    {"min_nrt": 58001, "max_nrt": 59000, "one_strait_fee_eur": 1430},
-    {"min_nrt": 59001, "max_nrt": 60000, "one_strait_fee_eur": 1440},
-    {"min_nrt": 60001, "max_nrt": 61000, "one_strait_fee_eur": 1450},
-    {"min_nrt": 61001, "max_nrt": 62000, "one_strait_fee_eur": 1460},
-    {"min_nrt": 62001, "max_nrt": 63000, "one_strait_fee_eur": 1470},
-    {"min_nrt": 63001, "max_nrt": 64000, "one_strait_fee_eur": 1480}
+    {
+      "min_nrt": 0,
+      "max_nrt": 1000,
+      "one_strait_fee_eur": 200
+    },
+    {
+      "min_nrt": 1001,
+      "max_nrt": 2000,
+      "one_strait_fee_eur": 290
+    },
+    {
+      "min_nrt": 2001,
+      "max_nrt": 3000,
+      "one_strait_fee_eur": 340
+    },
+    {
+      "min_nrt": 3001,
+      "max_nrt": 4000,
+      "one_strait_fee_eur": 400
+    },
+    {
+      "min_nrt": 4001,
+      "max_nrt": 5000,
+      "one_strait_fee_eur": 460
+    },
+    {
+      "min_nrt": 5001,
+      "max_nrt": 7500,
+      "one_strait_fee_eur": 560
+    },
+    {
+      "min_nrt": 7501,
+      "max_nrt": 10000,
+      "one_strait_fee_eur": 640
+    },
+    {
+      "min_nrt": 10001,
+      "max_nrt": 11000,
+      "one_strait_fee_eur": 670
+    },
+    {
+      "min_nrt": 11001,
+      "max_nrt": 12000,
+      "one_strait_fee_eur": 700
+    },
+    {
+      "min_nrt": 12001,
+      "max_nrt": 13000,
+      "one_strait_fee_eur": 730
+    },
+    {
+      "min_nrt": 13001,
+      "max_nrt": 14000,
+      "one_strait_fee_eur": 760
+    },
+    {
+      "min_nrt": 14001,
+      "max_nrt": 15000,
+      "one_strait_fee_eur": 790
+    },
+    {
+      "min_nrt": 15001,
+      "max_nrt": 16000,
+      "one_strait_fee_eur": 820
+    },
+    {
+      "min_nrt": 16001,
+      "max_nrt": 17000,
+      "one_strait_fee_eur": 850
+    },
+    {
+      "min_nrt": 17001,
+      "max_nrt": 18000,
+      "one_strait_fee_eur": 880
+    },
+    {
+      "min_nrt": 18001,
+      "max_nrt": 19000,
+      "one_strait_fee_eur": 910
+    },
+    {
+      "min_nrt": 19001,
+      "max_nrt": 20000,
+      "one_strait_fee_eur": 940
+    },
+    {
+      "min_nrt": 20001,
+      "max_nrt": 21000,
+      "one_strait_fee_eur": 960
+    },
+    {
+      "min_nrt": 21001,
+      "max_nrt": 22000,
+      "one_strait_fee_eur": 980
+    },
+    {
+      "min_nrt": 22001,
+      "max_nrt": 23000,
+      "one_strait_fee_eur": 1000
+    },
+    {
+      "min_nrt": 23001,
+      "max_nrt": 24000,
+      "one_strait_fee_eur": 1020
+    },
+    {
+      "min_nrt": 24001,
+      "max_nrt": 25000,
+      "one_strait_fee_eur": 1040
+    },
+    {
+      "min_nrt": 25001,
+      "max_nrt": 26000,
+      "one_strait_fee_eur": 1060
+    },
+    {
+      "min_nrt": 26001,
+      "max_nrt": 27000,
+      "one_strait_fee_eur": 1080
+    },
+    {
+      "min_nrt": 27001,
+      "max_nrt": 28000,
+      "one_strait_fee_eur": 1100
+    },
+    {
+      "min_nrt": 28001,
+      "max_nrt": 29000,
+      "one_strait_fee_eur": 1120
+    },
+    {
+      "min_nrt": 29001,
+      "max_nrt": 30000,
+      "one_strait_fee_eur": 1140
+    },
+    {
+      "min_nrt": 30001,
+      "max_nrt": 31000,
+      "one_strait_fee_eur": 1150
+    },
+    {
+      "min_nrt": 31001,
+      "max_nrt": 32000,
+      "one_strait_fee_eur": 1160
+    },
+    {
+      "min_nrt": 32001,
+      "max_nrt": 33000,
+      "one_strait_fee_eur": 1170
+    },
+    {
+      "min_nrt": 33001,
+      "max_nrt": 34000,
+      "one_strait_fee_eur": 1180
+    },
+    {
+      "min_nrt": 34001,
+      "max_nrt": 35000,
+      "one_strait_fee_eur": 1190
+    },
+    {
+      "min_nrt": 35001,
+      "max_nrt": 36000,
+      "one_strait_fee_eur": 1200
+    },
+    {
+      "min_nrt": 36001,
+      "max_nrt": 37000,
+      "one_strait_fee_eur": 1210
+    },
+    {
+      "min_nrt": 37001,
+      "max_nrt": 38000,
+      "one_strait_fee_eur": 1220
+    },
+    {
+      "min_nrt": 38001,
+      "max_nrt": 39000,
+      "one_strait_fee_eur": 1230
+    },
+    {
+      "min_nrt": 39001,
+      "max_nrt": 40000,
+      "one_strait_fee_eur": 1240
+    },
+    {
+      "min_nrt": 40001,
+      "max_nrt": 41000,
+      "one_strait_fee_eur": 1250
+    },
+    {
+      "min_nrt": 41001,
+      "max_nrt": 42000,
+      "one_strait_fee_eur": 1260
+    },
+    {
+      "min_nrt": 42001,
+      "max_nrt": 43000,
+      "one_strait_fee_eur": 1270
+    },
+    {
+      "min_nrt": 43001,
+      "max_nrt": 44000,
+      "one_strait_fee_eur": 1280
+    },
+    {
+      "min_nrt": 44001,
+      "max_nrt": 45000,
+      "one_strait_fee_eur": 1290
+    },
+    {
+      "min_nrt": 45001,
+      "max_nrt": 46000,
+      "one_strait_fee_eur": 1300
+    },
+    {
+      "min_nrt": 46001,
+      "max_nrt": 47000,
+      "one_strait_fee_eur": 1310
+    },
+    {
+      "min_nrt": 47001,
+      "max_nrt": 48000,
+      "one_strait_fee_eur": 1320
+    },
+    {
+      "min_nrt": 48001,
+      "max_nrt": 49000,
+      "one_strait_fee_eur": 1330
+    },
+    {
+      "min_nrt": 49001,
+      "max_nrt": 50000,
+      "one_strait_fee_eur": 1340
+    },
+    {
+      "min_nrt": 50001,
+      "max_nrt": 51000,
+      "one_strait_fee_eur": 1350
+    },
+    {
+      "min_nrt": 51001,
+      "max_nrt": 52000,
+      "one_strait_fee_eur": 1360
+    },
+    {
+      "min_nrt": 52001,
+      "max_nrt": 53000,
+      "one_strait_fee_eur": 1370
+    },
+    {
+      "min_nrt": 53001,
+      "max_nrt": 54000,
+      "one_strait_fee_eur": 1380
+    },
+    {
+      "min_nrt": 54001,
+      "max_nrt": 55000,
+      "one_strait_fee_eur": 1390
+    },
+    {
+      "min_nrt": 55001,
+      "max_nrt": 56000,
+      "one_strait_fee_eur": 1400
+    },
+    {
+      "min_nrt": 56001,
+      "max_nrt": 57000,
+      "one_strait_fee_eur": 1410
+    },
+    {
+      "min_nrt": 57001,
+      "max_nrt": 58000,
+      "one_strait_fee_eur": 1420
+    },
+    {
+      "min_nrt": 58001,
+      "max_nrt": 59000,
+      "one_strait_fee_eur": 1430
+    },
+    {
+      "min_nrt": 59001,
+      "max_nrt": 60000,
+      "one_strait_fee_eur": 1440
+    },
+    {
+      "min_nrt": 60001,
+      "max_nrt": 61000,
+      "one_strait_fee_eur": 1450
+    },
+    {
+      "min_nrt": 61001,
+      "max_nrt": 62000,
+      "one_strait_fee_eur": 1460
+    },
+    {
+      "min_nrt": 62001,
+      "max_nrt": 63000,
+      "one_strait_fee_eur": 1470
+    },
+    {
+      "min_nrt": 63001,
+      "max_nrt": 64000,
+      "one_strait_fee_eur": 1480
+    }
   ],
   "options": {
     "full_transit": {
       "label": "Full transit",
       "subject": "ESTIMATED NB & SB DARDANELLES & BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 1,
       "transit_light_factor": 1,
       "port_light_passages": [],
-      "passages": ["Northbound Dardanelles", "Northbound Bosphorus", "Southbound Bosphorus", "Southbound Dardanelles"],
-      "tugboat_escorts": ["Northbound Bosphorus", "Southbound Bosphorus"]
+      "passages": [
+        "Northbound Dardanelles",
+        "Northbound Bosphorus",
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "tugboat_escorts": []
     },
     "nb_transit": {
       "label": "NB transit",
       "subject": "ESTIMATED NORTHBOUND DARDANELLES & BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 1,
       "transit_light_factor": 0.5,
       "port_light_passages": [],
-      "passages": ["Northbound Dardanelles", "Northbound Bosphorus"],
-      "tugboat_escorts": ["Northbound Bosphorus"]
+      "passages": [
+        "Northbound Dardanelles",
+        "Northbound Bosphorus"
+      ],
+      "tugboat_escorts": []
     },
     "sb_transit": {
       "label": "SB transit",
       "subject": "ESTIMATED SOUTHBOUND BOSPHORUS & DARDANELLES PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 1,
       "transit_light_factor": 0.5,
       "port_light_passages": [],
-      "passages": ["Southbound Bosphorus", "Southbound Dardanelles"],
-      "tugboat_escorts": ["Southbound Bosphorus"]
+      "passages": [
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "tugboat_escorts": []
     },
     "nb_half_transit_sb_port": {
       "label": "NB yarim transit - SB ugrakli",
       "subject": "ESTIMATED NB & SB DARDANELLES & BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 1,
       "transit_light_factor": 0.5,
-      "port_light_passages": ["Southbound Bosphorus", "Southbound Dardanelles"],
-      "passages": ["Northbound Dardanelles", "Northbound Bosphorus", "Southbound Bosphorus", "Southbound Dardanelles"],
-      "tugboat_escorts": ["Northbound Bosphorus", "Southbound Bosphorus"]
+      "port_light_passages": [
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "passages": [
+        "Northbound Dardanelles",
+        "Northbound Bosphorus",
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "tugboat_escorts": []
     },
     "sb_port": {
       "label": "SB ugrakli",
       "subject": "ESTIMATED SOUTHBOUND BOSPHORUS & DARDANELLES PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Southbound Bosphorus", "Southbound Dardanelles"],
-      "passages": ["Southbound Bosphorus", "Southbound Dardanelles"],
-      "tugboat_escorts": ["Southbound Bosphorus"]
+      "port_light_passages": [
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "passages": [
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "tugboat_escorts": []
     },
     "nb_port": {
       "label": "NB ugrakli",
       "subject": "ESTIMATED NORTHBOUND DARDANELLES & BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Northbound Bosphorus", "Northbound Dardanelles"],
-      "passages": ["Northbound Dardanelles", "Northbound Bosphorus"],
-      "tugboat_escorts": ["Northbound Bosphorus"]
+      "port_light_passages": [
+        "Northbound Bosphorus",
+        "Northbound Dardanelles"
+      ],
+      "passages": [
+        "Northbound Dardanelles",
+        "Northbound Bosphorus"
+      ],
+      "tugboat_escorts": []
     },
     "nb_sb_port": {
       "label": "NB & SB ugrakli",
       "subject": "ESTIMATED NB & SB DARDANELLES & BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Dardanelles", "Bosphorus"],
+      "straits": [
+        "Dardanelles",
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Northbound Dardanelles", "Northbound Bosphorus", "Southbound Bosphorus", "Southbound Dardanelles"],
-      "passages": ["Northbound Dardanelles", "Northbound Bosphorus", "Southbound Bosphorus", "Southbound Dardanelles"],
-      "tugboat_escorts": ["Northbound Bosphorus", "Southbound Bosphorus"]
+      "port_light_passages": [
+        "Northbound Dardanelles",
+        "Northbound Bosphorus",
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "passages": [
+        "Northbound Dardanelles",
+        "Northbound Bosphorus",
+        "Southbound Bosphorus",
+        "Southbound Dardanelles"
+      ],
+      "tugboat_escorts": []
     },
     "nb_dardanelles": {
       "label": "NB Dardanelles",
       "subject": "ESTIMATED NORTHBOUND DARDANELLES PASSAGE EXPENSES",
-      "straits": ["Dardanelles"],
+      "straits": [
+        "Dardanelles"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Northbound Dardanelles"],
-      "passages": ["Northbound Dardanelles"],
+      "port_light_passages": [
+        "Northbound Dardanelles"
+      ],
+      "passages": [
+        "Northbound Dardanelles"
+      ],
       "tugboat_escorts": []
     },
     "sb_dardanelles": {
       "label": "SB Dardanelles",
       "subject": "ESTIMATED SOUTHBOUND DARDANELLES PASSAGE EXPENSES",
-      "straits": ["Dardanelles"],
+      "straits": [
+        "Dardanelles"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Southbound Dardanelles"],
-      "passages": ["Southbound Dardanelles"],
+      "port_light_passages": [
+        "Southbound Dardanelles"
+      ],
+      "passages": [
+        "Southbound Dardanelles"
+      ],
       "tugboat_escorts": []
     },
     "nb_bosphorus": {
       "label": "NB Bosphorus",
       "subject": "ESTIMATED NORTHBOUND BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Bosphorus"],
+      "straits": [
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Northbound Bosphorus"],
-      "passages": ["Northbound Bosphorus"],
-      "tugboat_escorts": ["Northbound Bosphorus"]
+      "port_light_passages": [
+        "Northbound Bosphorus"
+      ],
+      "passages": [
+        "Northbound Bosphorus"
+      ],
+      "tugboat_escorts": []
     },
     "sb_bosphorus": {
       "label": "SB Bosphorus",
       "subject": "ESTIMATED SOUTHBOUND BOSPHORUS PASSAGE EXPENSES",
-      "straits": ["Bosphorus"],
+      "straits": [
+        "Bosphorus"
+      ],
       "sanitary_transit_factor": 0,
       "transit_light_factor": 0,
-      "port_light_passages": ["Southbound Bosphorus"],
-      "passages": ["Southbound Bosphorus"],
-      "tugboat_escorts": ["Southbound Bosphorus"]
+      "port_light_passages": [
+        "Southbound Bosphorus"
+      ],
+      "passages": [
+        "Southbound Bosphorus"
+      ],
+      "tugboat_escorts": []
     }
   }
 }

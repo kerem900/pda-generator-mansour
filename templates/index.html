@@ -104,7 +104,7 @@
           <div class="hint">Isaretini kaldirdigin kalemler bu PDA'da hesaplamaya dahil edilmez. Hicbirine dokunmazsan her zamanki gibi hesaplanir.</div>
           <div id="itemChecks" class="checks checks-col"></div>
           <div id="additionalSection" hidden>
-            <div class="hint" style="margin-top:14px">Standartta yer almayan, isaretlersen eklenen ekstra kalemler:</div>
+            <div class="hint" style="margin-top:14px">Pilotaj ve tugboat escort varsayilan olarak "not compulsory" / ucretsiz gosterilir. Bu seferde gercekten gerceklestiyse ilgili kalemi isaretle, tam ucret uzerinden hesaplanir:</div>
             <div id="additionalChecks" class="checks checks-col"></div>
           </div>
         </div>
@@ -131,13 +131,14 @@
     document.getElementById('pda_date').addEventListener('change', refreshRate);
 
     const OPTION_ITEMS = {{ option_items_json|safe }};
-    const TOWAGE_USD = "12,000.00";
+    const TUGBOAT_BOSPHORUS_USD = "10,000.00";
+    const TOWAGE_DARDANELLES_USD = "12,000.00";
 
     function renderItemChecks() {
       const key = document.getElementById('option_key').value;
-      const data = OPTION_ITEMS[key] || {passages: [], sanitary: false, towage: []};
+      const data = OPTION_ITEMS[key] || {passages: [], sanitary: false};
 
-      const excludeLabels = data.passages.slice();
+      const excludeLabels = [];
       if (data.sanitary) excludeLabels.push('Sanitary dues');
       document.getElementById('itemChecks').innerHTML = excludeLabels.map((label, i) => `
         <div class="check">
@@ -147,13 +148,23 @@
       `).join('');
 
       const additionalSection = document.getElementById('additionalSection');
-      additionalSection.hidden = data.towage.length === 0;
-      document.getElementById('additionalChecks').innerHTML = data.towage.map((direction, i) => `
+      additionalSection.hidden = data.passages.length === 0;
+      const pilotageOptins = data.passages.map((passage, i) => `
         <div class="check">
-          <input type="checkbox" class="item-additional" id="add_${i}" value="Tugboat Escort ${direction}">
-          <label for="add_${i}">Tugboat Escort ${direction} (USD ${TOWAGE_USD})</label>
+          <input type="checkbox" class="item-additional" id="pil_${i}" value="${passage}">
+          <label for="pil_${i}">Pilotage: ${passage}</label>
         </div>
       `).join('');
+      const towageOptins = data.passages.map((direction, i) => {
+        const rate = direction.includes('Dardanelles') ? TOWAGE_DARDANELLES_USD : TUGBOAT_BOSPHORUS_USD;
+        return `
+        <div class="check">
+          <input type="checkbox" class="item-additional" id="add_${i}" value="Tugboat Escort ${direction}">
+          <label for="add_${i}">Tugboat Escort ${direction} (USD ${rate})</label>
+        </div>
+      `;
+      }).join('');
+      document.getElementById('additionalChecks').innerHTML = pilotageOptins + towageOptins;
     }
 
     document.getElementById('option_key').addEventListener('change', renderItemChecks);

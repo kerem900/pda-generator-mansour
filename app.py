@@ -86,23 +86,19 @@ def _current_rates(tariff, reference_date=None):
     }
 
 
-_DARDANELLES_DIRECTIONS = ("Northbound Dardanelles", "Southbound Dardanelles")
-
-
 def _option_items(tariff):
-    """Per-option list of the individual line items the 'Detaylar' panel
-    lets the user opt out of (each pilotage passage/tugboat escort, plus
-    sanitary dues when that option actually charges it) and opt INTO
-    (the optional Canakkale towage surcharge, offered per Dardanelles
-    direction the option actually passes through)."""
+    """Per-option list of the 'Detaylar' panel's two groups: items the
+    user can opt OUT of (currently just sanitary dues, when that option
+    actually charges it) and items the user can opt INTO. This company's
+    vessels are mostly small and rarely need pilotage or tugboat escort
+    service, so both default to "not compulsory" / not charged -- every
+    passage can be opted into (pilotage genuinely happened for that leg)
+    and every passage can have a tugboat escort opted into as well."""
     items = {}
     for key, opt in tariff["options"].items():
-        escorts = [f"Tugboat Escort {e}" for e in opt.get("tugboat_escorts", [])]
-        passages = opt.get("passages", [])
         items[key] = {
-            "passages": passages + escorts,
+            "passages": opt.get("passages", []),
             "sanitary": bool(opt.get("sanitary_transit_factor", 0)),
-            "towage": [d for d in _DARDANELLES_DIRECTIONS if d in passages],
         }
     return items
 

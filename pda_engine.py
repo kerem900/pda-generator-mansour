@@ -184,35 +184,40 @@ class PdaCalculator:
     def calculate(self, pda_input):
         option = self.option(pda_input.option_key)
         excluded = set(pda_input.excluded_items or [])
+        additional = set(pda_input.additional_items or [])
         lines = []
 
+        # This company's vessels are mostly small and pilotage service is
+        # usually not actually performed, so each passage defaults to "not
+        # compulsory" -- shown for reference at the tariff rate, but not
+        # charged -- unless the office opts a specific passage in (pilotage
+        # genuinely happened for that leg), in which case it's charged in
+        # full like any other line.
         pilotage = self.pilotage_usd(pda_input.grt, pda_input.tanker, pda_input.overtime)
         for passage in option["passages"]:
-            if passage in excluded:
-                continue
-            lines.append(("001", "PILOTAGE EXPENSES", passage, pilotage, pilotage / pda_input.eur_usd))
+            if passage in additional:
+                lines.append(("001", "PILOTAGE EXPENSES", passage, pilotage, pilotage / pda_input.eur_usd))
+            else:
+                label = f"{passage} USD {fmt_money(pilotage)} (not compulsory)"
+                lines.append(("001", "PILOTAGE EXPENSES", label, Decimal("0"), Decimal("0")))
 
-        # Tugboat escort lines (mandatory Bosphorus ones from the tariff,
-        # plus optional Dardanelles ones the user opted into) are emitted
-        # in the SAME geographic order as option["passages"] itself --
-        # confirmed 14.08.2026: a vessel crosses Canakkale (Dardanelles)
-        # before Istanbul (Bosphorus) when heading Northbound, and the
-        # reverse when heading Southbound, so escorts must interleave in
-        # that same NB:Dardanelles->Bosphorus / SB:Bosphorus->Dardanelles
-        # sequence rather than as two disconnected "Bosphorus then
-        # Dardanelles" groups.
+        # Tugboat escort is likewise opt-in only for this company (no
+        # direction is automatically added) -- emitted in the SAME
+        # geographic order as option["passages"] itself -- confirmed
+        # 14.08.2026: a vessel crosses Canakkale (Dardanelles) before
+        # Istanbul (Bosphorus) when heading Northbound, and the reverse
+        # when heading Southbound, so escorts must interleave in that same
+        # NB:Dardanelles->Bosphorus / SB:Bosphorus->Dardanelles sequence
+        # rather than as two disconnected "Bosphorus then Dardanelles"
+        # groups.
         tugboat = Decimal(str(self.rates["tugboat_escort_bosphorus_usd"]))
         towage = Decimal(str(self.rates.get("towage_dardanelles_usd", 0)))
-        mandatory_escorts = set(option.get("tugboat_escorts", []))
-        additional = set(pda_input.additional_items or [])
         for direction in option["passages"]:
             label = f"Tugboat Escort {direction}"
-            if direction in mandatory_escorts:
-                if label in excluded:
-                    continue
-                lines.append(("001", "PILOTAGE EXPENSES", label, tugboat, tugboat / pda_input.eur_usd))
-            elif "Dardanelles" in direction and label in additional:
-                lines.append(("001", "PILOTAGE EXPENSES", label, towage, towage / pda_input.eur_usd))
+            if label not in additional:
+                continue
+            rate = towage if "Dardanelles" in direction else tugboat
+            lines.append(("001", "PILOTAGE EXPENSES", label, rate, rate / pda_input.eur_usd))
 
         for label, usd in self.official_fees_usd(pda_input.nrt, option):
             # Sanitary dues stays visible at 0 when excluded (it's a
