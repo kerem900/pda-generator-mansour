@@ -211,16 +211,13 @@ class PdaCalculator:
                     continue
             lines.append(("002", "VARIOUS OFFICIAL FEES", label, usd, usd / pda_input.eur_usd))
 
-        chamber = Decimal(str(self.rates["chamber_fee_usd"]))
-        lines.append(("003", "VARIOUS EXPENSES", "Chamber of Shipping Association fee", chamber, chamber / pda_input.eur_usd))
-
         if pda_input.attendance_fee_eur_override is not None:
             official_fee_eur = money(pda_input.attendance_fee_eur_override)
             attendance_eur = official_fee_eur
         else:
             official_fee_eur, attendance_eur = self.attendance_fees_eur(pda_input.nrt, option)
         attendance_usd = attendance_eur * pda_input.eur_usd
-        lines.append(("004", "ATTENDANCE FEES", f"> Official Fee EURO {fmt_money(official_fee_eur)}", attendance_usd, attendance_eur))
+        lines.append(("003", "ATTENDANCE FEES", f"> Official Fee EURO {fmt_money(official_fee_eur)}", attendance_usd, attendance_eur))
 
         total_usd = sum((line[3] for line in lines), Decimal("0"))
         total_eur = sum((line[4] for line in lines), Decimal("0"))
@@ -399,6 +396,24 @@ def rebuild_layout_and_merges(ws, n_pilotage):
                 if height is not None:
                     ws.row_dimensions[r + grow_count].height = height
 
+    # "003 VARIOUS EXPENSES" is permanently removed for this company --
+    # unconditionally delete its 2 rows (header + data), which always sit
+    # right after the official fees block, regardless of pilotage row
+    # count. Done as its own pass (capturing heights fresh, post-pilotage-
+    # resize) rather than folding into the math above, to keep each shift
+    # independent and easy to verify.
+    pre_various_heights = {
+        r: (rd.height, rd.customHeight) for r, rd in ws.row_dimensions.items()
+    }
+    various_expenses_row = (16 + n_pilotage) + 3
+    ws.delete_rows(various_expenses_row, 2)
+    for r in sorted(pre_various_heights):
+        if r >= various_expenses_row + 2:
+            new_r = r - 2
+            height, custom = pre_various_heights[r]
+            if height is not None:
+                ws.row_dimensions[new_r].height = height
+
     row_shift = n_pilotage - 6  # can be negative, zero, or positive now
 
     # Wipe every merge and rebuild from scratch at the correct (already
@@ -419,15 +434,16 @@ def rebuild_layout_and_merges(ws, n_pilotage):
     row_002 = base + n_pilotage
     row_off1 = row_002 + 1
     row_off2 = row_002 + 2
-    row_003 = row_002 + 3
-    row_various = row_003 + 1
-    row_004 = row_various + 1
+    # "003 VARIOUS EXPENSES" was removed entirely for this company -- what
+    # used to be "004 ATTENDANCE FEES" is now "003" and follows the
+    # official fees rows directly.
+    row_004 = row_off2 + 1
     row_attendance = row_004 + 1
     row_total = row_attendance + 1
     row_005 = row_total + 1
     row_disclaimer_start = row_005 + 1
     row_disclaimer_end = row_disclaimer_start + 14  # original block is 15 rows tall
-    tail_shift = row_shift
+    tail_shift = row_shift - 2  # the 2 rows VARIOUS EXPENSES used to occupy
 
     merge_safe(ws, f"B{row_002}:C{row_002}")
     merge_safe(ws, f"D{row_002}:X{row_002}")
@@ -442,15 +458,6 @@ def rebuild_layout_and_merges(ws, n_pilotage):
     merge_safe(ws, f"D{row_off2}:X{row_off2}")
     merge_safe(ws, f"Y{row_off2}:AA{row_off2}")
     merge_safe(ws, f"AB{row_off2}:AE{row_off2}")
-
-    merge_safe(ws, f"B{row_003}:C{row_003}")
-    merge_safe(ws, f"D{row_003}:X{row_003}")
-    merge_safe(ws, f"Y{row_003}:AA{row_003}")
-    merge_safe(ws, f"AB{row_003}:AE{row_003}")
-
-    merge_safe(ws, f"D{row_various}:X{row_various}")
-    merge_safe(ws, f"Y{row_various}:AA{row_various}")
-    merge_safe(ws, f"AB{row_various}:AE{row_various}")
 
     merge_safe(ws, f"B{row_004}:C{row_004}")
     merge_safe(ws, f"D{row_004}:X{row_004}")
@@ -476,8 +483,6 @@ def rebuild_layout_and_merges(ws, n_pilotage):
     return {
         "row_002": row_002,
         "row_official": [row_off1, row_off2],
-        "row_003": row_003,
-        "row_various": row_various,
         "row_004": row_004,
         "row_attendance": row_attendance,
         "row_total": row_total,
@@ -566,7 +571,6 @@ def write_template_pda_xlsx(pda_input, result, output_xlsx_path, template_path=D
 
     pilotage_lines = [line for line in result["lines"] if line[1] == "PILOTAGE EXPENSES"]
     official_lines = [line for line in result["lines"] if line[1] == "VARIOUS OFFICIAL FEES"]
-    various_lines = [line for line in result["lines"] if line[1] == "VARIOUS EXPENSES"]
     attendance_lines = [line for line in result["lines"] if line[1] == "ATTENDANCE FEES"]
 
     n_pilotage = max(1, len(pilotage_lines))
@@ -581,8 +585,6 @@ def write_template_pda_xlsx(pda_input, result, output_xlsx_path, template_path=D
     layout = rebuild_layout_and_merges(ws, n_pilotage)
     section_002_row = layout["row_002"]
     official_rows = layout["row_official"]
-    section_003_row = layout["row_003"]
-    various_row = layout["row_various"]
     section_004_row = layout["row_004"]
     attendance_row = layout["row_attendance"]
     total_row = layout["row_total"]
@@ -630,17 +632,7 @@ def write_template_pda_xlsx(pda_input, result, output_xlsx_path, template_path=D
             ws[f"D{row}"] = None
             write_amount(row, 0, 0)
 
-    ws[f"B{section_003_row}"] = "003"
-    ws[f"D{section_003_row}"] = "VARIOUS EXPENSES"
-    ws[f"Y{section_003_row}"] = "USD"
-    ws[f"AB{section_003_row}"] = "EURO"
-    if various_lines:
-        _, _, label, usd, eur = various_lines[0]
-        ws[f"C{various_row}"] = "- 01"
-        ws[f"D{various_row}"] = label
-        write_amount(various_row, usd, eur)
-
-    ws[f"B{section_004_row}"] = "004"
+    ws[f"B{section_004_row}"] = "003"
     ws[f"D{section_004_row}"] = "ATTENDANCE FEES"
     ws[f"Y{section_004_row}"] = "USD"
     ws[f"AB{section_004_row}"] = "EURO"
