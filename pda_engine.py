@@ -486,6 +486,7 @@ def rebuild_layout_and_merges(ws, n_pilotage):
         "row_004": row_004,
         "row_attendance": row_attendance,
         "row_total": row_total,
+        "row_005": row_005,
         "row_006": 71 + tail_shift,
     }
 
@@ -650,6 +651,8 @@ def write_template_pda_xlsx(pda_input, result, output_xlsx_path, template_path=D
     ws[f"AB{total_row}"] = f"=SUM(AB16:AE{total_row - 1})"
     ws[f"Y{total_row}"].number_format = "#,##0.00"
     ws[f"AB{total_row}"].number_format = "#,##0.00"
+
+    ws[f"B{layout['row_005']}"] = "004"
 
     try:
         wb.calculation.fullCalcOnLoad = True
