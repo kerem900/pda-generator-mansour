@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PDA Hazir</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="">
+    <div class="title">PDA Generator<small>Bogaz gecis masraf hesabi</small></div>
+    <a class="logout" href="{{ url_for('logout') }}">Cikis</a>
+  </div>
+
+  <div class="wrap">
+    <div class="result-hero">
+      <div class="check-mark">&#10003;</div>
+      <h1>{{ vessel }} - {{ option_label }}</h1>
+      <p>PDA hazirlandi, asagidan indirebilirsin.</p>
+    </div>
+
+    <div class="total-box">
+      <div class="amt"><div class="num">${{ total_usd }}</div><div class="lbl">TOPLAM USD</div></div>
+      <div class="amt"><div class="num">&euro;{{ total_eur }}</div><div class="lbl">TOPLAM EURO</div></div>
+    </div>
+
+    <div class="card">
+      <div class="download-links">
+        <a class="dl-btn xlsx" href="{{ url_for('download', job_id=job_id, filename=xlsx_name) }}">
+          <span class="icon">&#128196;</span> Excel indir (.xlsx) <span class="arrow">&#8594;</span>
+        </a>
+        <a class="dl-btn pdf" href="{{ url_for('download', job_id=job_id, filename=pdf_name) }}">
+          <span class="icon">&#128462;</span> PDF indir <span class="arrow">&#8594;</span>
+        </a>
+      </div>
+    </div>
+
+    <a class="back-link" href="{{ url_for('index') }}">&larr; Yeni PDA olustur</a>
+  </div>
+</body>
+</html>

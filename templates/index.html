@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PDA Generator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="">
+    <div class="title">PDA Generator<small>Bogaz gecis masraf hesabi</small></div>
+    <form action="{{ url_for('logout') }}" method="get"><a class="logout" href="{{ url_for('logout') }}">Cikis</a></form>
+  </div>
+
+  <div class="wrap">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('generate') }}" id="pdaForm">
+      <div class="card">
+        <span class="section-label">Gecis Tipi</span>
+        <label for="option_key">PDA tipi</label>
+        <select name="option_key" id="option_key" required>
+          {% for key, label in options %}
+            <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="card">
+        <span class="section-label">Gemi ve Musteri Bilgileri</span>
+        <label for="vessel">Gemi adi</label>
+        <input type="text" name="vessel" id="vessel" placeholder="MT ORNEK" required autocapitalize="characters">
+
+        <label for="to_company">Firma (TO)</label>
+        <input type="text" name="to_company" id="to_company" placeholder="Firma unvani" required>
+
+        <label for="attention">Attention</label>
+        <input type="text" name="attention" id="attention" placeholder="Ilgili kisi (opsiyonel)">
+
+        <label for="pda_date">Tarih</label>
+        <input type="text" name="pda_date" id="pda_date" value="{{ default_date }}" required>
+
+        <div class="row2">
+          <div>
+            <label for="grt">GRT</label>
+            <input type="number" name="grt" id="grt" inputmode="numeric" min="0" max="95000" required>
+          </div>
+          <div>
+            <label for="nrt">NRT</label>
+            <input type="number" name="nrt" id="nrt" inputmode="numeric" min="0" max="64000" required>
+          </div>
+        </div>
+
+        <div class="checks">
+          <div class="check">
+            <input type="checkbox" name="tanker" id="tanker">
+            <label for="tanker">Tanker (%30 surcharge)</label>
+          </div>
+          <div class="check">
+            <input type="checkbox" name="overtime" id="overtime">
+            <label for="overtime">Overtime (%50)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="section-label">Kur Bilgisi</span>
+        <div class="rate-box">
+          TCMB kaynakli guncel kur otomatik dolduruldu.
+          <button type="button" onclick="refreshRate()">Yenile</button>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="eur_usd">1 EUR = USD</label>
+            <input type="text" name="eur_usd" id="eur_usd" value="{{ eur_usd }}" required>
+          </div>
+          <div>
+            <label for="usd_try">1 USD = TL</label>
+            <input type="text" name="usd_try" id="usd_try" value="{{ usd_try }}" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="section-label">Ileri Duzey (opsiyonel)</span>
+        <label for="attendance_fee_eur">Official Fee EUR override</label>
+        <input type="text" name="attendance_fee_eur" id="attendance_fee_eur" placeholder="Bos birakilirsa otomatik hesaplanir">
+        <div class="hint">Sadece tarifeden farkli, elle belirlenmis bir tutar yazilacaksa doldur.</div>
+        <div class="check" style="margin-top:14px">
+          <input type="checkbox" name="full_official_fee" id="full_official_fee">
+          <label for="full_official_fee">Tam resmi ucret uzerinden hesapla</label>
+        </div>
+        <div class="hint">Isaretlenirse ATTENDANCE FEES kalemi official ucretin tamamini yansitir (normalde official/1,4 yansitilir).</div>
+      </div>
+
+      <div class="card">
+        <button type="button" class="details-toggle" id="detailsToggle">&#9656; Detaylar (kalem bazli haric tutma / ek hizmetler)</button>
+        <div id="detailsPanel" class="details-panel" hidden>
+          <div class="hint">Isaretini kaldirdigin kalemler bu PDA'da hesaplamaya dahil edilmez. Hicbirine dokunmazsan her zamanki gibi hesaplanir.</div>
+          <div id="itemChecks" class="checks checks-col"></div>
+          <div id="additionalSection" hidden>
+            <div class="hint" style="margin-top:14px">Standartta yer almayan, isaretlersen eklenen ekstra kalemler:</div>
+            <div id="additionalChecks" class="checks checks-col"></div>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" name="excluded_items" id="excluded_items">
+      <input type="hidden" name="additional_items" id="additional_items">
+
+      <div class="submit-bar">
+        <button type="submit" class="btn-primary">PDA Olustur (Excel + PDF)</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function refreshRate() {
+      const body = new URLSearchParams({pda_date: document.getElementById('pda_date').value});
+      fetch("{{ url_for('refresh_rate') }}", {method: "POST", body})
+        .then(r => r.json())
+        .then(data => {
+          document.getElementById('eur_usd').value = data.eur_usd;
+          document.getElementById('usd_try').value = data.usd_try;
+        });
+    }
+    document.getElementById('pda_date').addEventListener('change', refreshRate);
+
+    const OPTION_ITEMS = {{ option_items_json|safe }};
+    const TOWAGE_USD = "12,000.00";
+
+    function renderItemChecks() {
+      const key = document.getElementById('option_key').value;
+      const data = OPTION_ITEMS[key] || {passages: [], sanitary: false, towage: []};
+
+      const excludeLabels = data.passages.slice();
+      if (data.sanitary) excludeLabels.push('Sanitary dues');
+      document.getElementById('itemChecks').innerHTML = excludeLabels.map((label, i) => `
+        <div class="check">
+          <input type="checkbox" class="item-exclude" id="item_${i}" value="${label}" checked>
+          <label for="item_${i}">${label}</label>
+        </div>
+      `).join('');
+
+      const additionalSection = document.getElementById('additionalSection');
+      additionalSection.hidden = data.towage.length === 0;
+      document.getElementById('additionalChecks').innerHTML = data.towage.map((direction, i) => `
+        <div class="check">
+          <input type="checkbox" class="item-additional" id="add_${i}" value="Tugboat Escort ${direction}">
+          <label for="add_${i}">Tugboat Escort ${direction} (USD ${TOWAGE_USD})</label>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('option_key').addEventListener('change', renderItemChecks);
+    renderItemChecks();
+
+    document.getElementById('detailsToggle').addEventListener('click', function() {
+      const panel = document.getElementById('detailsPanel');
+      const collapsed = panel.hidden;
+      panel.hidden = !collapsed;
+      this.innerHTML = (collapsed ? '&#9662; ' : '&#9656; ') + 'Detaylar (kalem bazli haric tutma / ek hizmetler)';
+    });
+
+    document.getElementById('pdaForm').addEventListener('submit', function() {
+      const excluded = Array.from(document.querySelectorAll('.item-exclude'))
+        .filter(cb => !cb.checked)
+        .map(cb => cb.value);
+      document.getElementById('excluded_items').value = excluded.join('|');
+
+      const additional = Array.from(document.querySelectorAll('.item-additional'))
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+      document.getElementById('additional_items').value = additional.join('|');
+    });
+  </script>
+</body>
+</html>

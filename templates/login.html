@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PDA Generator - Giris</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="Mansour Gemi Acenteligi">
+      <h1>PDA Generator</h1>
+      {% if error %}<div class="login-error">{{ error }}</div>{% endif %}
+      <form method="POST">
+        <input type="password" name="password" placeholder="Sifre" autofocus required>
+        <button type="submit">Giris yap</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
