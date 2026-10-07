@@ -198,7 +198,7 @@ class PdaCalculator:
             if passage in additional:
                 lines.append(("001", "PILOTAGE EXPENSES", passage, pilotage, pilotage / pda_input.eur_usd))
             else:
-                label = f"{passage} USD {fmt_money(pilotage)} (not compulsory)"
+                label = f"{passage} #USD {fmt_money(pilotage)}# (not compulsory)"
                 lines.append(("001", "PILOTAGE EXPENSES", label, Decimal("0"), Decimal("0")))
 
         # Tugboat escort is likewise opt-in only for this company (no
