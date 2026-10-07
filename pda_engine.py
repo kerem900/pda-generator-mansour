@@ -690,9 +690,8 @@ def write_template_pda_xlsx(pda_input, result, output_xlsx_path, template_path=D
     # header graphic (drawn at a fixed position on the final PDF,
     # independent of this) -- keeps clearance between the two even when a
     # server's font metrics render the table a touch taller/higher than on
-    # this dev machine. 0.1in only left ~7pt of clearance locally, which
-    # was tight enough to visibly collide on production.
-    ws.page_margins.top = 0.3
+    # this dev machine.
+    ws.page_margins.top = 0.42
 
     wb.save(output_xlsx_path)
     # The PDF's page 1 is everything up to (and including) the page-1
@@ -719,7 +718,7 @@ def _export_range_to_single_page_pdf(xlsx_path, first_row, last_row, out_dir, ta
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_margins.left = 0.49
     ws.page_margins.right = 0.84
-    ws.page_margins.top = 0.3
+    ws.page_margins.top = 0.42
     wb.save(scratch_xlsx)
 
     result = run_soffice(
